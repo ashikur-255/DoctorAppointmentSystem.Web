@@ -323,7 +323,9 @@ namespace DoctorAppointmentSystem.Web.Controllers
                 degree = doctor.Degree,
                 imagePath = string.IsNullOrEmpty(doctor.ImagePath)
                     ? Url.Content("~/Images/Doctors/default.png")
-                    : Url.Content(doctor.ImagePath)
+                    : (doctor.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase)
+                        ? doctor.ImagePath
+                        : Url.Content(doctor.ImagePath))
             });
         }
     }

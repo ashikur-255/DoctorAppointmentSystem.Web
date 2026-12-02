@@ -8,7 +8,7 @@
 
 <div class="card p-4 shadow" style="max-width:500px">
 
-    <img src="@Url.Content(Model.ImagePath)" width="120" class="mb-3 rounded">
+    <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/Images/Doctors/default.png" : (Model.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? Model.ImagePath : Url.Content(Model.ImagePath)))" width="120" class="mb-3 rounded" onerror="this.onerror=null;this.src='/Images/Doctors/default.png';">
 
     <h4>@Model.Name</h4>
 

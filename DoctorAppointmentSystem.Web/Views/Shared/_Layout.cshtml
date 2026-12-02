@@ -16,7 +16,7 @@
 <body class="d-flex flex-column min-vh-100">
 
     <!-- ================= NAVBAR ================= -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light healthcare-navbar shadow-sm sticky-top">
         <div class="container">
 
             <a class="navbar-brand fw-bold d-flex align-items-center" asp-controller="Home" asp-action="Index">
@@ -63,7 +63,7 @@
                     @if (User.IsInRole("Admin"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-warning fw-semibold" asp-controller="Admin" asp-action="Dashboard">
+                            <a class="nav-link nav-admin-link fw-semibold" asp-controller="Admin" asp-action="Dashboard">
                                 <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
                             </a>
                         </li>
@@ -72,7 +72,7 @@
                     @if (User.IsInRole("Doctor"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-info fw-semibold" asp-controller="DoctorPortal" asp-action="Dashboard">
+                            <a class="nav-link nav-doctor-link fw-semibold" asp-controller="DoctorPortal" asp-action="Dashboard">
                                 <i class="bi bi-hospital me-1"></i> Doctor Portal
                             </a>
                         </li>
@@ -91,7 +91,7 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <li class="nav-item me-lg-2">
-                            <span class="nav-link text-light">
+                            <span class="nav-link fw-semibold welcome-user-text">
                                 <i class="bi bi-person-circle text-primary me-1"></i> Welcome, @(ViewBag.UserName ?? User.Identity.Name)
                             </span>
                         </li>
@@ -114,7 +114,7 @@
                         </li>
 
                         <li class="nav-item ms-lg-2">
-                            <a class="btn btn-primary btn-sm px-3 rounded-pill shadow-sm" asp-controller="Account" asp-action="Register">
+                            <a class="btn healthcare-register-btn btn-sm px-3 rounded-pill shadow-sm text-white" asp-controller="Account" asp-action="Register">
                                 <i class="bi bi-person-plus me-1"></i> Register
                             </a>
                         </li>
@@ -130,38 +130,38 @@
         @RenderBody()
     </main>
 
-    <!-- ================= PREMIUM MODERN FOOTER ================= -->
-    <footer class="modern-footer mt-auto text-light">
+    <!-- ================= SOFT HEALTHCARE FOOTER ================= -->
+    <footer class="modern-footer mt-auto">
         <!-- TRUST HIGHLIGHTS BAR -->
-        <div class="footer-top-bar py-3 border-bottom border-secondary border-opacity-25">
+        <div class="footer-top-bar py-3 border-bottom">
             <div class="container">
                 <div class="row g-3 text-center text-md-start">
                     <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
                         <i class="bi bi-patch-check-fill text-primary fs-3 me-2"></i>
                         <div>
-                            <div class="fw-bold fs-6">Verified Specialists</div>
-                            <small class="text-secondary">Certified Medical Doctors</small>
+                            <div class="fw-bold fs-6 footer-heading-text">Verified Specialists</div>
+                            <small class="footer-muted-text">Certified Medical Doctors</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
                         <i class="bi bi-lightning-charge-fill text-warning fs-3 me-2"></i>
                         <div>
-                            <div class="fw-bold fs-6">Instant Booking</div>
-                            <small class="text-secondary">Quick Chamber Appointment</small>
+                            <div class="fw-bold fs-6 footer-heading-text">Instant Booking</div>
+                            <small class="footer-muted-text">Quick Chamber Appointment</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
                         <i class="bi bi-shield-fill-check text-success fs-3 me-2"></i>
                         <div>
-                            <div class="fw-bold fs-6">100% Confidential</div>
-                            <small class="text-secondary">Encrypted Patient Data</small>
+                            <div class="fw-bold fs-6 footer-heading-text">100% Confidential</div>
+                            <small class="footer-muted-text">Encrypted Patient Data</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
                         <i class="bi bi-headset text-info fs-3 me-2"></i>
                         <div>
-                            <div class="fw-bold fs-6">24/7 Helpline</div>
-                            <small class="text-secondary">+880 1708588330</small>
+                            <div class="fw-bold fs-6 footer-heading-text">24/7 Helpline</div>
+                            <small class="footer-muted-text">+880 1708588330</small>
                         </div>
                     </div>
                 </div>
@@ -176,20 +176,20 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center mb-3">
                         <i class="bi bi-heart-pulse-fill text-danger fs-2 me-2"></i>
-                        <h4 class="fw-bold text-white mb-0">Doctor Appointment System</h4>
+                        <h4 class="fw-bold footer-heading-text mb-0">Doctor Appointment System</h4>
                     </div>
-                    <p class="text-secondary mb-3 pe-lg-3 lh-base">
+                    <p class="footer-muted-text mb-3 pe-lg-3 lh-base">
                         A modern and trusted digital healthcare platform dedicated to bridging patients with top-tier specialized doctors across Bangladesh with seamless chamber scheduling.
                     </p>
-                    <div class="developer-badge p-2 px-3 rounded-3 bg-secondary bg-opacity-10 d-inline-block border border-secondary border-opacity-25">
-                        <small class="text-secondary">Developed with pride by</small>
-                        <div class="fw-semibold text-white"><i class="bi bi-code-slash text-info me-1"></i>Ashikur Rahman &bull; Dhaka, Bangladesh</div>
+                    <div class="developer-badge p-2 px-3 rounded-3 d-inline-block">
+                        <small class="footer-muted-text">Developed with pride by</small>
+                        <div class="fw-semibold footer-heading-text"><i class="bi bi-code-slash text-primary me-1"></i>Ashikur Rahman &bull; Dhaka, Bangladesh</div>
                     </div>
                 </div>
 
                 <!-- Col 2: Healthcare Services -->
                 <div class="col-lg-2 col-md-6 col-6">
-                    <h5 class="fw-bold text-white mb-3 position-relative pb-2 section-title">Services</h5>
+                    <h5 class="fw-bold footer-heading-text mb-3 position-relative pb-2 footer-section-title">Services</h5>
                     <ul class="list-unstyled footer-menu">
                         <li class="mb-2"><a asp-controller="Doctors" asp-action="Index"><i class="bi bi-chevron-right me-1 text-primary"></i>Find Doctors</a></li>
                         <li class="mb-2"><a asp-controller="Appointments" asp-action="Create"><i class="bi bi-chevron-right me-1 text-primary"></i>Book Appointment</a></li>
@@ -199,9 +199,9 @@
                     </ul>
                 </div>
 
-                <!-- Col 3: Policies & Information (User requested) -->
+                <!-- Col 3: Policies & Information -->
                 <div class="col-lg-3 col-md-6 col-6">
-                    <h5 class="fw-bold text-white mb-3 position-relative pb-2 section-title">Policies & Info</h5>
+                    <h5 class="fw-bold footer-heading-text mb-3 position-relative pb-2 footer-section-title">Policies & Info</h5>
                     <ul class="list-unstyled footer-menu">
                         <li class="mb-2"><a asp-controller="Home" asp-action="Shipping"><i class="bi bi-truck me-2 text-info"></i>Shipping Info</a></li>
                         <li class="mb-2"><a asp-controller="Home" asp-action="RefundPolicy"><i class="bi bi-arrow-repeat me-2 text-warning"></i>Return Policy</a></li>
@@ -213,19 +213,19 @@
 
                 <!-- Col 4: Contact & Emergency -->
                 <div class="col-lg-3 col-md-6">
-                    <h5 class="fw-bold text-white mb-3 position-relative pb-2 section-title">Contact & Support</h5>
-                    <ul class="list-unstyled text-secondary">
+                    <h5 class="fw-bold footer-heading-text mb-3 position-relative pb-2 footer-section-title">Contact & Support</h5>
+                    <ul class="list-unstyled footer-muted-text">
                         <li class="mb-2 d-flex align-items-start">
                             <i class="bi bi-geo-alt-fill text-danger fs-5 me-2 mt-1"></i>
                             <span>Dhaka, Bangladesh</span>
                         </li>
                         <li class="mb-2 d-flex align-items-center">
                             <i class="bi bi-telephone-fill text-success fs-5 me-2"></i>
-                            <a href="tel:+8801708588330" class="text-secondary text-decoration-none">+880 1708588330</a>
+                            <a href="tel:+8801708588330" class="footer-contact-link text-decoration-none">+880 1708588330</a>
                         </li>
                         <li class="mb-2 d-flex align-items-center">
                             <i class="bi bi-envelope-fill text-primary fs-5 me-2"></i>
-                            <a href="mailto:ashikurr255@gmail.com" class="text-secondary text-decoration-none">ashikurr255@gmail.com</a>
+                            <a href="mailto:ashikurr255@gmail.com" class="footer-contact-link text-decoration-none">ashikurr255@gmail.com</a>
                         </li>
                         <li class="mb-2 d-flex align-items-center">
                             <i class="bi bi-clock-fill text-warning fs-5 me-2"></i>
@@ -237,12 +237,12 @@
             </div>
 
             <!-- PAYMENT METHODS SECTION -->
-            <hr class="my-4 border-secondary border-opacity-25" />
+            <hr class="my-4 footer-divider" />
 
             <div class="row align-items-center gy-3">
                 <div class="col-md-6 text-center text-md-start">
                     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2">
-                        <span class="text-secondary me-2 fw-semibold"><i class="bi bi-credit-card-2-front me-1 text-primary"></i>Payment Methods:</span>
+                        <span class="footer-muted-text me-2 fw-semibold"><i class="bi bi-credit-card-2-front me-1 text-primary"></i>Payment Methods:</span>
                         <span class="payment-badge"><i class="bi bi-phone-fill text-danger me-1"></i>bKash</span>
                         <span class="payment-badge"><i class="bi bi-phone-fill text-warning me-1"></i>Nagad</span>
                         <span class="payment-badge"><i class="bi bi-credit-card-fill text-info me-1"></i>Visa / Mastercard</span>
@@ -259,7 +259,7 @@
         </div>
 
         <!-- COPYRIGHT SUB-BAR -->
-        <div class="footer-bottom-bar py-3 border-top border-secondary border-opacity-25 text-center text-secondary small">
+        <div class="footer-bottom-bar py-3 text-center small">
             <div class="container">
                 <p class="mb-0">&copy; @DateTime.Now.Year <strong>Doctor Appointment System</strong>. All rights reserved. Built with modern ASP.NET Core.</p>
             </div>
@@ -297,43 +297,134 @@
 </html>
 
 <style>
-    /* ================= MODERN PREMIUM FOOTER STYLES ================= */
+    /* ================= SOFT HEALTHCARE NAVBAR STYLES ================= */
+    .healthcare-navbar {
+        background: linear-gradient(135deg, #eaf6fb 0%, #e4f7f2 100%);
+        border-bottom: 1px solid #c5e3ec;
+    }
+
+    .healthcare-navbar .navbar-brand {
+        color: #12374d !important;
+        letter-spacing: -0.2px;
+    }
+
+    .healthcare-navbar .nav-link {
+        color: #1e4b61 !important;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 0.45rem 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+    .healthcare-navbar .nav-link:hover {
+        color: #0a7c8c !important;
+        background-color: rgba(13, 148, 136, 0.1);
+    }
+
+    .healthcare-navbar .nav-admin-link {
+        color: #b45309 !important;
+        background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    .healthcare-navbar .nav-admin-link:hover {
+        color: #92400e !important;
+        background-color: rgba(245, 158, 11, 0.22);
+    }
+
+    .healthcare-navbar .nav-doctor-link {
+        color: #0f766e !important;
+        background-color: rgba(13, 148, 136, 0.12);
+    }
+
+    .healthcare-navbar .nav-doctor-link:hover {
+        color: #115e59 !important;
+        background-color: rgba(13, 148, 136, 0.22);
+    }
+
+    .healthcare-navbar .welcome-user-text {
+        color: #12374d !important;
+        pointer-events: none;
+    }
+
+    .healthcare-register-btn {
+        background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+        border: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .healthcare-register-btn:hover {
+        background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+        transform: translateY(-1px);
+    }
+
+    /* ================= SOFT HEALTHCARE FOOTER STYLES ================= */
     .modern-footer {
-        background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+        background: linear-gradient(180deg, #ebf6fa 0%, #d9eef4 100%);
+        color: #355568;
+        border-top: 1px solid #c5e3ec;
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     }
 
     .footer-top-bar {
-        background: rgba(255, 255, 255, 0.02);
+        background: rgba(255, 255, 255, 0.65);
+        border-color: #c7e2ec !important;
     }
 
-    .section-title::after {
+    .footer-heading-text {
+        color: #12374d;
+    }
+
+    .footer-muted-text {
+        color: #466678;
+    }
+
+    .footer-contact-link {
+        color: #355568;
+        transition: color 0.2s ease;
+    }
+
+    .footer-contact-link:hover {
+        color: #0a7c8c;
+    }
+
+    .developer-badge {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid #bad9e4;
+    }
+
+    .footer-divider {
+        border-color: #b7d7e3 !important;
+        opacity: 0.75;
+    }
+
+    .footer-section-title::after {
         content: "";
         position: absolute;
         bottom: 0;
         left: 0;
         width: 35px;
         height: 2px;
-        background: #0d6efd;
+        background: #0d9488;
         border-radius: 2px;
     }
 
     .footer-menu li a {
-        color: #94a3b8;
+        color: #355568;
         text-decoration: none;
         transition: all 0.2s ease-in-out;
         display: inline-block;
     }
 
     .footer-menu li a:hover {
-        color: #ffffff;
+        color: #0a7c8c;
         transform: translateX(4px);
     }
 
     .payment-badge {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #e2e8f0;
+        background: #ffffff;
+        border: 1px solid #bad9e4;
+        color: #153e52;
         padding: 4px 10px;
         border-radius: 6px;
         font-size: 13px;
@@ -344,13 +435,15 @@
     }
 
     .payment-badge:hover {
-        background: rgba(255, 255, 255, 0.15);
-        color: #fff;
-        border-color: rgba(255, 255, 255, 0.25);
+        background: #f0f9fc;
+        color: #0a7c8c;
+        border-color: #84c5d8;
     }
 
     .footer-bottom-bar {
-        background: #010409;
+        background: #cbe3ec;
+        color: #1b4157;
+        border-top: 1px solid #b5d5e2;
     }
 
     #topBtn {

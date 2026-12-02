@@ -2,7 +2,7 @@
 
 <div class="card shadow-sm text-center p-3 mb-4" style="width: 18rem; display:inline-block; margin-right:15px;">
     <!-- Doctor Image -->
-    <img src="@Url.Content(string.IsNullOrEmpty(Model.ImagePath) ? "~/Images/Doctors/default.png" : Model.ImagePath)"
+    <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? Url.Content("~/Images/Doctors/default.png") : (Model.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? Model.ImagePath : Url.Content(Model.ImagePath)))"
          class="rounded-circle mb-3"
          width="150"
          height="150"

@@ -24,6 +24,7 @@ namespace DoctorAppointmentSystem.Web.Controllers
         }
 
         // INDEX (Search + Sort + Paging)
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Index(string search, string status, int? specializationId, string sortOrder, int? page)
         {
             ViewBag.CurrentSearch = search;
@@ -89,6 +90,7 @@ namespace DoctorAppointmentSystem.Web.Controllers
         }
 
         // DETAILS
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -99,6 +101,43 @@ namespace DoctorAppointmentSystem.Web.Controllers
                 return NotFound();
 
             return View(doctor);
+        }
+
+        private static string ResolveImageContentType(IFormFile imageFile)
+        {
+            if (!string.IsNullOrEmpty(imageFile.ContentType) &&
+                imageFile.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+            {
+                return imageFile.ContentType;
+            }
+
+            var ext = Path.GetExtension(imageFile.FileName)?.ToLowerInvariant();
+            return ext switch
+            {
+                ".png" => "image/png",
+                ".webp" => "image/webp",
+                ".gif" => "image/gif",
+                ".svg" => "image/svg+xml",
+                _ => "image/jpeg"
+            };
+        }
+
+        private static async Task<string> ConvertToDataUriAsync(IFormFile imageFile)
+        {
+            using var ms = new MemoryStream();
+            await imageFile.CopyToAsync(ms);
+            var base64 = Convert.ToBase64String(ms.ToArray());
+            var contentType = ResolveImageContentType(imageFile);
+            return $"data:{contentType};base64,{base64}";
+        }
+
+        private void ClearNonFormDoctorValidation()
+        {
+            ModelState.Remove("imageFile");
+            ModelState.Remove("UserId");
+            ModelState.Remove("Email");
+            ModelState.Remove("ImagePath");
+            ModelState.Remove("Specialization");
         }
 
         // CREATE
@@ -114,31 +153,13 @@ namespace DoctorAppointmentSystem.Web.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(Doctor doctor, IFormFile imageFile)
         {
+            ClearNonFormDoctorValidation();
+
             if (ModelState.IsValid)
             {
                 if (imageFile != null && imageFile.Length > 0)
                 {
-                    using (var ms = new MemoryStream())
-                    {
-                        await imageFile.CopyToAsync(ms);
-                        var bytes = ms.ToArray();
-                        var base64 = Convert.ToBase64String(bytes);
-                        var contentType = string.IsNullOrEmpty(imageFile.ContentType) ? "image/jpeg" : imageFile.ContentType;
-                        doctor.ImagePath = $"data:{contentType};base64,{base64}";
-
-                        try
-                        {
-                            string webRoot = _env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                            string folder = Path.Combine(webRoot, "Images", "Doctors");
-                            if (!Directory.Exists(folder))
-                                Directory.CreateDirectory(folder);
-
-                            string fileName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName);
-                            string fullPath = Path.Combine(folder, fileName);
-                            await System.IO.File.WriteAllBytesAsync(fullPath, bytes);
-                        }
-                        catch { }
-                    }
+                    doctor.ImagePath = await ConvertToDataUriAsync(imageFile);
                 }
                 else
                 {
@@ -147,6 +168,7 @@ namespace DoctorAppointmentSystem.Web.Controllers
 
                 _db.Doctors.Add(doctor);
                 await _db.SaveChangesAsync();
+                TempData["Success"] = "Doctor added successfully!";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -156,6 +178,7 @@ namespace DoctorAppointmentSystem.Web.Controllers
 
         // EDIT
         [Authorize(Roles = "Admin")]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -174,12 +197,14 @@ namespace DoctorAppointmentSystem.Web.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(Doctor doctor, IFormFile imageFile)
         {
+            ClearNonFormDoctorValidation();
+
+            var existingDoctor = await _db.Doctors.FindAsync(doctor.Id);
+            if (existingDoctor == null)
+                return NotFound();
+
             if (ModelState.IsValid)
             {
-                var existingDoctor = await _db.Doctors.FindAsync(doctor.Id);
-                if (existingDoctor == null)
-                    return NotFound();
-
                 existingDoctor.Name = doctor.Name;
                 existingDoctor.HospitalName = doctor.HospitalName;
                 existingDoctor.RegistrationNo = doctor.RegistrationNo;
@@ -193,31 +218,17 @@ namespace DoctorAppointmentSystem.Web.Controllers
 
                 if (imageFile != null && imageFile.Length > 0)
                 {
-                    using (var ms = new MemoryStream())
-                    {
-                        await imageFile.CopyToAsync(ms);
-                        var bytes = ms.ToArray();
-                        var base64 = Convert.ToBase64String(bytes);
-                        var contentType = string.IsNullOrEmpty(imageFile.ContentType) ? "image/jpeg" : imageFile.ContentType;
-                        existingDoctor.ImagePath = $"data:{contentType};base64,{base64}";
-
-                        try
-                        {
-                            string webRoot = _env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                            string folder = Path.Combine(webRoot, "Images", "Doctors");
-                            if (!Directory.Exists(folder))
-                                Directory.CreateDirectory(folder);
-
-                            string fileName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName);
-                            string fullPath = Path.Combine(folder, fileName);
-                            await System.IO.File.WriteAllBytesAsync(fullPath, bytes);
-                        }
-                        catch { }
-                    }
+                    existingDoctor.ImagePath = await ConvertToDataUriAsync(imageFile);
                 }
 
                 await _db.SaveChangesAsync();
+                TempData["Success"] = $"Updated {existingDoctor.Name} successfully!";
                 return RedirectToAction(nameof(Index));
+            }
+
+            if (string.IsNullOrEmpty(doctor.ImagePath))
+            {
+                doctor.ImagePath = existingDoctor.ImagePath;
             }
 
             ViewBag.SpecializationId = new SelectList(_db.Specializations.ToList(), "Id", "Name", doctor.SpecializationId);

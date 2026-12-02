@@ -15,7 +15,10 @@
                 @Html.AntiForgeryToken()
                 @Html.HiddenFor(model => model.Id)
                 @Html.HiddenFor(model => model.ImagePath)
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    @Html.ValidationSummary(false, "Please fix the errors below:", new { @class = "alert alert-danger" })
+                }
 
                 <!-- Doctor Name -->
                 <div class="mb-3 row">
@@ -114,7 +117,7 @@
                         <div class="d-flex align-items-center gap-3 mt-2">
                             <div class="position-relative d-inline-block">
                                 <img id="doctorImagePreview"
-                                     src="@(!string.IsNullOrEmpty(Model.ImagePath) ? Url.Content(Model.ImagePath) : "/Images/Doctors/default.png")"
+                                     src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/Images/Doctors/default.png" : (Model.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? Model.ImagePath : Url.Content(Model.ImagePath)))"
                                      class="img-thumbnail rounded shadow-sm border-2"
                                      style="height:120px;width:120px;object-fit:cover;"
                                      alt="Doctor Photo Preview"

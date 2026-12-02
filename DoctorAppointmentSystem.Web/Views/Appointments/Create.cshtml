@@ -4,41 +4,39 @@
     ViewBag.Title = "Book Doctor Appointment";
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<div class="container mt-5">
-    <div class="card shadow-lg border-0 main-card">
+<div class="container mt-3 mt-md-5 mb-4">
+    <div class="card shadow-lg border-0 main-card overflow-hidden">
 
         <!-- HEADER -->
-        <div class="card-header header-gradient text-white text-center py-4">
-            <h3><i class="bi bi-calendar-check me-2"></i>Book Doctor Appointment</h3>
+        <div class="card-header header-gradient text-white text-center py-3 py-md-4 px-3">
+            <h3 class="mb-0 fs-4 fs-md-3"><i class="bi bi-calendar-check me-2"></i>Book Doctor Appointment</h3>
         </div>
 
-        <div class="card-body p-5">
+        <div class="card-body p-3 p-sm-4 p-md-5">
             @using (Html.BeginForm("Create", "Appointments", FormMethod.Post, new { id = "appointmentForm" }))
             {
                 @Html.AntiForgeryToken()
 
                 <!-- DOCTOR & SCHEDULE -->
-                <h5 class="section-title">Doctor & Schedule</h5>
-                <div class="row g-4 mb-4">
-                    <div class="col-md-6">
-                        <label class="form-label">Doctor</label>
+                <h5 class="section-title mb-3">Doctor & Schedule</h5>
+                <div class="row g-3 g-md-4 mb-4">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Doctor</label>
                         @Html.DropDownListFor(m => m.DoctorId,
                             (SelectList)ViewBag.DoctorId,
                             "-- Select Doctor --",
-                            new { @class = "form-select modern-input", id = "doctorSelect" })
+                            new { @class = "form-select modern-input w-100", id = "doctorSelect" })
                         @Html.ValidationMessageFor(m => m.DoctorId, "", new { @class = "text-danger small" })
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label">Date & Time</label>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Date & Time</label>
                         @Html.TextBoxFor(m => m.AppointmentDate,
                             new
                             {
-                                @class = "form-control modern-input",
+                                @class = "form-control modern-input w-100",
                                 type = "datetime-local",
                                 value = Model.AppointmentDate == default(DateTime)
                                     ? DateTime.Now.ToString("yyyy-MM-ddTHH:mm")
@@ -51,18 +49,20 @@
                 <!-- ADMIN STATUS -->
                 if (User.IsInRole("Admin"))
                 {
-                    <div class="mb-4">
-                        <label class="form-label text-primary">Status</label>
-                        @Html.DropDownListFor(m => m.Status,
-                            new SelectList(new[] { "Pending", "Confirmed" }, Model.Status),
-                            "-- Select Status --",
-                            new { @class = "form-select modern-input w-25" })
-                        @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger small" })
+                    <div class="row mb-4">
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label class="form-label text-primary fw-semibold">Status</label>
+                            @Html.DropDownListFor(m => m.Status,
+                                new SelectList(new[] { "Pending", "Confirmed" }, Model.Status),
+                                "-- Select Status --",
+                                new { @class = "form-select modern-input w-100" })
+                            @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger small" })
+                        </div>
                     </div>
                 }
 
                 <!-- DOCTOR CARD -->
-                <div id="doctorDetails" class="doctor-premium-card mb-5" style="display:none;">
+                <div id="doctorDetails" class="doctor-premium-card mb-4 mb-md-5" style="display:none;">
                     <div class="row align-items-center g-3">
                         <div class="col-12 col-md-3 text-center mb-2 mb-md-0">
                             <div class="doctor-img-wrapper">
@@ -70,40 +70,40 @@
                             </div>
                         </div>
                         <div class="col-12 col-md-9 text-center text-md-start">
-                            <h4 id="doctorName" class="fw-bold text-primary mb-3"></h4>
-                            <div class="row g-2 g-md-3">
-                                <div class="col-6 col-md-6">
-                                    <div class="info-box">
-                                        <i class="bi bi-briefcase text-primary fs-4"></i>
-                                        <div>
-                                            <small class="text-muted fw-semibold">Specialization</small>
+                            <h4 id="doctorName" class="fw-bold text-primary mb-3 fs-5 fs-md-4"></h4>
+                            <div class="row g-2 g-md-3 text-start">
+                                <div class="col-12 col-sm-6">
+                                    <div class="info-box h-100">
+                                        <i class="bi bi-briefcase text-primary fs-4 flex-shrink-0"></i>
+                                        <div class="info-content">
+                                            <small class="text-muted fw-semibold d-block">Specialization</small>
                                             <p id="doctorSpecialization" class="fw-bold text-dark mb-0"></p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-6 col-md-6">
-                                    <div class="info-box">
-                                        <i class="bi bi-mortarboard text-info fs-4"></i>
-                                        <div>
-                                            <small class="text-muted fw-semibold">Degree</small>
+                                <div class="col-12 col-sm-6">
+                                    <div class="info-box h-100">
+                                        <i class="bi bi-mortarboard text-info fs-4 flex-shrink-0"></i>
+                                        <div class="info-content">
+                                            <small class="text-muted fw-semibold d-block">Degree</small>
                                             <p id="doctorDegree" class="fw-bold text-dark mb-0"></p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-6 col-md-6">
-                                    <div class="info-box">
-                                        <i class="bi bi-award text-warning fs-4"></i>
-                                        <div>
-                                            <small class="text-muted fw-semibold">Experience</small>
+                                <div class="col-12 col-sm-6">
+                                    <div class="info-box h-100">
+                                        <i class="bi bi-award text-warning fs-4 flex-shrink-0"></i>
+                                        <div class="info-content">
+                                            <small class="text-muted fw-semibold d-block">Experience</small>
                                             <p id="doctorExperience" class="fw-bold text-dark mb-0"></p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-6 col-md-6">
-                                    <div class="info-box highlight">
-                                        <i class="bi bi-cash-coin fs-4 text-warning"></i>
-                                        <div>
-                                            <small class="fw-semibold text-white-50">Consultation Fee</small>
+                                <div class="col-12 col-sm-6">
+                                    <div class="info-box highlight h-100">
+                                        <i class="bi bi-cash-coin fs-4 text-warning flex-shrink-0"></i>
+                                        <div class="info-content">
+                                            <small class="fw-semibold text-white-50 d-block">Consultation Fee</small>
                                             <p id="doctorFee" class="fw-bold mb-0 text-white fs-5"></p>
                                         </div>
                                     </div>
@@ -114,57 +114,57 @@
                 </div>
 
                 <!-- PATIENT INFO -->
-                <h5 class="section-title text-center mb-4">
+                <h5 class="section-title text-center mb-3 mb-md-4">
                     <i class="bi bi-person-lines-fill me-2"></i>Patient Information
                 </h5>
-                <div class="patient-glass-card p-4 mb-4">
-                    <div class="row g-4">
-                        <div class="col-md-4">
+                <div class="patient-glass-card p-3 p-md-4 mb-4">
+                    <div class="row g-3 g-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-person"></i>
-                                @Html.TextBoxFor(m => m.PatientName, new { @class = "form-control floating-input", placeholder = " " })
+                                @Html.TextBoxFor(m => m.PatientName, new { @class = "form-control floating-input w-100", placeholder = " " })
                                 <label>Full Name</label>
                                 @Html.ValidationMessageFor(m => m.PatientName, "", new { @class = "text-danger small" })
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-telephone"></i>
-                                @Html.TextBoxFor(m => m.Phone, new { @class = "form-control floating-input", placeholder = " " })
+                                @Html.TextBoxFor(m => m.Phone, new { @class = "form-control floating-input w-100", placeholder = " " })
                                 <label>Phone</label>
                                 @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small" })
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-envelope"></i>
-                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control floating-input", placeholder = " ", type = "email" })
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control floating-input w-100", placeholder = " ", type = "email" })
                                 <label>Email</label>
                                 @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-123"></i>
-                                @Html.TextBoxFor(m => m.Age, new { @class = "form-control floating-input", type = "number", placeholder = " " })
+                                @Html.TextBoxFor(m => m.Age, new { @class = "form-control floating-input w-100", type = "number", placeholder = " " })
                                 <label>Age</label>
                                 @Html.ValidationMessageFor(m => m.Age, "", new { @class = "text-danger small" })
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-gender-ambiguous"></i>
                                 @Html.DropDownListFor(m => m.Gender,
                                     new SelectList(new[] { "Male", "Female", "Other" }, Model.Gender),
                                     "Gender",
-                                    new { @class = "form-select floating-input" })
+                                    new { @class = "form-select floating-input w-100" })
                                 @Html.ValidationMessageFor(m => m.Gender, "", new { @class = "text-danger small" })
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-12 col-md-4">
                             <div class="floating-group">
                                 <i class="bi bi-chat-left-text"></i>
-                                @Html.TextAreaFor(m => m.Notes, new { @class = "form-control floating-input", rows = 1, placeholder = " " })
+                                @Html.TextAreaFor(m => m.Notes, new { @class = "form-control floating-input w-100", rows = 1, placeholder = " " })
                                 <label>Notes</label>
                             </div>
                         </div>
@@ -324,19 +324,59 @@
     .info-box {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
+        gap: 12px;
+        padding: 12px 14px;
         background: #fff;
         border-radius: 12px;
         border: 1px solid #e2e8f0;
         box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        min-width: 0;
     }
+
+        .info-box .info-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .info-box .info-content p {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.3;
+        }
 
         .info-box.highlight {
             background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
             color: #fff;
             border: none;
         }
+
+    .modern-input,
+    .floating-input {
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    @@media (max-width: 575.98px) {
+        .doctor-premium-card {
+            padding: 14px;
+            border-radius: 14px;
+        }
+
+        .doctor-img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .info-box {
+            padding: 10px 12px;
+        }
+
+        #submitBtn {
+            width: 100%;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+        }
+    }
 
     .patient-glass-card {
         background: #fff;

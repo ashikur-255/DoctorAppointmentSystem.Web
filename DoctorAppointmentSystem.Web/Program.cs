@@ -179,11 +179,24 @@ using (var scope = app.Services.CreateScope())
             }
         }
 
-        // One-time fix to resolve existing duplicate doctor photos and ensure distinct images
+        // Resolve duplicate/mismatched seed doctor photos (never modifies admin-uploaded data: URIs)
         try
         {
             bool needsFix = false;
-            var allDoctors = db.Doctors.ToList();
+            var allDoctors = db.Doctors.OrderBy(d => d.Id).ToList();
+            var webRoot = app.Environment.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+            var doctorImgDir = Path.Combine(webRoot, "Images", "Doctors");
+
+            string GetFileHash(string imgPath)
+            {
+                if (string.IsNullOrEmpty(imgPath) || imgPath.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                    return null;
+                var full = Path.Combine(doctorImgDir, Path.GetFileName(imgPath));
+                if (!File.Exists(full)) return null;
+                using var md5 = System.Security.Cryptography.MD5.Create();
+                using var stream = File.OpenRead(full);
+                return Convert.ToHexString(md5.ComputeHash(stream));
+            }
 
             foreach (var doc in allDoctors)
             {
@@ -191,7 +204,7 @@ using (var scope = app.Services.CreateScope())
                 // NEVER touch any doctor photo uploaded by the admin (Base64 data URI)
                 if (doc.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase)) continue;
 
-                // Fix Dr. Selina Sarkar: must have unique female doctor photo, not male doctor photo
+                // Fix Dr. Selina Sarkar: female doctor photo
                 if (doc.Name.Contains("Selina", StringComparison.OrdinalIgnoreCase) &&
                     (doc.ImagePath.Contains("cf5e63ac") || !doc.ImagePath.Contains("745379ff")))
                 {
@@ -199,7 +212,7 @@ using (var scope = app.Services.CreateScope())
                     needsFix = true;
                 }
 
-                // Fix Dr. Sabrina Mostafa: unique female doctor photo
+                // Fix Dr. Sabrina Mostafa: female doctor photo
                 if (doc.Name.Contains("Sabrina Mostafa", StringComparison.OrdinalIgnoreCase) &&
                     (doc.ImagePath.Contains("be68a3a8") || !doc.ImagePath.Contains("0156bed4")))
                 {
@@ -207,7 +220,15 @@ using (var scope = app.Services.CreateScope())
                     needsFix = true;
                 }
 
-                // Fix Dr. Md. Asif Masud: unique male doctor photo
+                // Fix Dr. Farhana Rahman: female doctor photo instead of male portrait
+                if (doc.Name.Contains("Farhana", StringComparison.OrdinalIgnoreCase) &&
+                    doc.ImagePath.Contains("36e47de9"))
+                {
+                    doc.ImagePath = "/Images/Doctors/034386ce-8e1b-4d22-9458-34b4f4dd5df6.png";
+                    needsFix = true;
+                }
+
+                // Fix Dr. Md. Asif Masud: solo male doctor photo
                 if (doc.Name.Contains("Asif Masud", StringComparison.OrdinalIgnoreCase) &&
                     doc.ImagePath.Contains("be68a3a8"))
                 {
@@ -215,12 +236,67 @@ using (var scope = app.Services.CreateScope())
                     needsFix = true;
                 }
 
-                // Fix duplicate Dr. Ayubur Rahman: unique male doctor photo
-                if (doc.Name.Contains("Ayubur", StringComparison.OrdinalIgnoreCase) &&
-                    doc.ImagePath.Contains("557a6790"))
+                // Fix duplicate Dr. Ayubur Rahman (557a6790 -> 4c28ae9d, e643c6d9 -> 36e47de9)
+                if (doc.Name.Contains("Ayubur", StringComparison.OrdinalIgnoreCase))
                 {
-                    doc.ImagePath = "/Images/Doctors/4c28ae9d-15bd-4a90-a490-fddd3770b21e.png";
+                    if (doc.ImagePath.Contains("557a6790"))
+                    {
+                        doc.ImagePath = "/Images/Doctors/4c28ae9d-15bd-4a90-a490-fddd3770b21e.png";
+                        needsFix = true;
+                    }
+                    else if (doc.ImagePath.Contains("e643c6d9"))
+                    {
+                        doc.ImagePath = "/Images/Doctors/36e47de9-66b9-4dab-b964-00f2c6f40c46.png";
+                        needsFix = true;
+                    }
+                }
+
+                // Fix duplicate Dr. Md. Rafiqul Islam (aabb02aa -> 8b56b50a)
+                if (doc.Name.Contains("Rafiqul", StringComparison.OrdinalIgnoreCase) &&
+                    doc.ImagePath.Contains("aabb02aa"))
+                {
+                    doc.ImagePath = "/Images/Doctors/8b56b50a-9735-45a2-b422-de482e995ac1.png";
                     needsFix = true;
+                }
+            }
+
+            // General content-hash deduplication across remaining static seed photos
+            var curatedPortraits = new[]
+            {
+                "/Images/Doctors/557a6790-12ae-4b21-8300-5ece9974a2c6.png",
+                "/Images/Doctors/aa8e8e97-dc6f-40d1-8aed-8da8ad56bf92.png",
+                "/Images/Doctors/ee77cae2-49c8-4c99-a5a2-fcee77ba3b97.png",
+                "/Images/Doctors/cf5e63ac-e1b8-4371-9f62-f2b59f4085dd.png",
+                "/Images/Doctors/4c28ae9d-15bd-4a90-a490-fddd3770b21e.png",
+                "/Images/Doctors/1b78fa1b-f94e-4168-98ca-8db8517f0eed.png",
+                "/Images/Doctors/745379ff-dc59-45c1-a8cc-993f65eb672d.png",
+                "/Images/Doctors/ffb9fba1-3bc9-4b1b-bdd0-40dbee4f030e.png",
+                "/Images/Doctors/36e47de9-66b9-4dab-b964-00f2c6f40c46.png",
+                "/Images/Doctors/8b56b50a-9735-45a2-b422-de482e995ac1.png",
+                "/Images/Doctors/56dabde1-e033-4e96-8e51-e56be01d3d8f.png",
+                "/Images/Doctors/0156bed4-4e2d-405a-9860-8bbcbeb2342b.png",
+                "/Images/Doctors/034386ce-8e1b-4d22-9458-34b4f4dd5df6.png"
+            };
+
+            var usedHashes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var doc in allDoctors)
+            {
+                if (!string.IsNullOrEmpty(doc.ImagePath) && doc.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                var hash = GetFileHash(doc.ImagePath);
+                if (hash != null && usedHashes.Add(hash))
+                    continue;
+
+                foreach (var candidate in curatedPortraits)
+                {
+                    var candidateHash = GetFileHash(candidate);
+                    if (candidateHash != null && usedHashes.Add(candidateHash))
+                    {
+                        doc.ImagePath = candidate;
+                        needsFix = true;
+                        break;
+                    }
                 }
             }
 

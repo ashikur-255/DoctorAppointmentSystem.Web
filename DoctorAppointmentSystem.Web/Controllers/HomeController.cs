@@ -12,6 +12,7 @@ namespace DoctorAppointmentSystem.Web.Controllers
         {
         }
 
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public async Task<IActionResult> Index()
         {
             var doctors = await _db.Doctors

@@ -80,7 +80,7 @@
 
                     <div class="card-body">
 
-                        <img src="@(!string.IsNullOrEmpty(doctor.ImagePath)?Url.Content(doctor.ImagePath):Url.Content("~/Images/Doctors/default.png"))"
+                        <img src="@(string.IsNullOrEmpty(doctor.ImagePath) ? Url.Content("~/Images/Doctors/default.png") : (doctor.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? doctor.ImagePath : Url.Content(doctor.ImagePath)))"
                              class="doctor-img mb-3"
                              alt="@doctor.Name"
                              onerror="this.onerror=null;this.src='/Images/Doctors/default.png';">

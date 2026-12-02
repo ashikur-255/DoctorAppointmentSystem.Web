@@ -14,7 +14,7 @@
 
             <!-- Doctor Image -->
             <div class="col-md-4 text-center">
-                <img src="@(!string.IsNullOrEmpty(Model.ImagePath) ? Url.Content(Model.ImagePath) : "/Images/Doctors/default.png")"
+                <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/Images/Doctors/default.png" : (Model.ImagePath.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? Model.ImagePath : Url.Content(Model.ImagePath)))"
                      class="img-fluid img-thumbnail mb-3 rounded shadow-sm"
                      style="max-height:280px;object-fit:cover;"
                      alt="@Model.Name"
