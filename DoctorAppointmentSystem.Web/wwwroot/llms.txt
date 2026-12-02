@@ -1,0 +1,22 @@
+# Doctor Appointment System
+
+> Digital healthcare platform connecting patients in Bangladesh with verified medical specialists for instant online chamber appointment booking.
+
+## Public Pages
+- [Home & Specialist Directory](https://doctor.clickebd.xyz/): Browse available doctors, filter by specialization, and search by doctor name.
+- [Doctors List](https://doctor.clickebd.xyz/Doctors): View full directory of specialists with consultation fees in BDT (৳), experience, hospital chambers, visiting hours, and availability.
+- [Book Appointment](https://doctor.clickebd.xyz/Appointments/Create): Select a doctor, date/time, and enter patient details to schedule an appointment online.
+- [Medical Specializations](https://doctor.clickebd.xyz/Specializations): Explore medical departments and specializations offered across the platform.
+- [About Platform & Location](https://doctor.clickebd.xyz/Home/About): Platform overview, statistics, mission, vision, and location map in Dhaka, Bangladesh.
+
+## Portals & Support
+- [Account Login](https://doctor.clickebd.xyz/Account/Login): Patient, doctor, and administrator sign-in.
+- [Patient Registration](https://doctor.clickebd.xyz/Account/Register): Register a new patient account.
+- [FAQ](https://doctor.clickebd.xyz/Home/Faq): Frequently asked questions about appointments and services.
+- [Privacy Policy](https://doctor.clickebd.xyz/Home/Privacy): Data protection and confidentiality policy.
+- [Terms of Service](https://doctor.clickebd.xyz/Home/Terms): Terms governing appointment bookings.
+
+## Contact
+- Location: Dhaka, Bangladesh
+- Phone: +880 1708588330
+- Email: ashikurr255@gmail.com

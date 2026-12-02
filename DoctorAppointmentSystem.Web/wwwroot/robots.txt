@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /Admin/
+Disallow: /Account/
+Disallow: /DoctorPortal/
+
+# AI Agent Guidance
+# See https://doctor.clickebd.xyz/llms.txt
